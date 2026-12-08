@@ -1,1 +1,9 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.siskom_intelijen.twa",
+        "sha256_cert_fingerprints": ["F9:B6:80:AD:A5:0A:FB:78:9E:4B:1B:84:41:F1:20:8F:04:9D:5C:15:99:03:B9:C3:F1:E5:1E:13:C2:95:6A:B4"]
+      }
+    }]
 
