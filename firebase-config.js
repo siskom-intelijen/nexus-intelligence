@@ -1,11 +1,11 @@
 // Isi dengan config dari Firebase Console (Project settings > Your apps > Web app).
 self.FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyCfPWBgGyae1yp-d94yL_jMuSav9GAvgyM',
-  authDomain: 'siskom-intelijen.firebaseapp.com',
-  projectId: 'siskom-intelijen',
-  storageBucket: 'siskom-intelijen.firebasestorage.app',
-  messagingSenderId: '365515555666',
-  appId: '1:365515555666:android:bae466ae9371f5f0fe708b'
+  apiKey:'AIzaSyCfPWBgGyae1yp-d94yL_jMuSav9GAvgyM',
+  authDomain:'siskom-intelijen.firebaseapp.com',
+  projectId:'siskom-intelijen',
+  storageBucket:'siskom-intelijen.firebasestorage.app',
+  messagingSenderId:'365515555666',
+  appId:'1:365515555666:android:bae466ae9371f5f0fe708b'
 };
 // Opsional, untuk notifikasi saat HP terkunci: Project settings > Cloud Messaging > Web Push certificates > Generate key pair
-self.VAPID_KEY = 'BAi1QhIduPoHvRlhzNol4BXi7dlL2Gs7Z8KCiXR3ZGbg5LxKa5LcfPyzz8kQ9GETNbxEMlWjTV6rlOYroiG3P0I';
+self.VAPID_KEY ='BAi1QhIduPoHvRlhzNol4BXi7dlL2Gs7Z8KCiXR3ZGbg5LxKa5LcfPyzz8kQ9GETNbxEMlWjTV6rlOYroiG3P0I';
