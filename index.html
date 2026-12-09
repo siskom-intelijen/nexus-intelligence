@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="claude:search" content="SISKOM adalah aplikasi pesan taktis bergaya WhatsApp untuk tim intelijen: chat pribadi dan grup, papan LED berjalan, panggilan siaga, struktur organisasi, serta pencarian dan penyematan pesan. Tersedia tema gelap dan terang, mirip aplikasi komunikasi komando." />
-  <script>try{if(localStorage.getItem("siskom_theme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
+    <script>try{if(localStorage.getItem("siskom_theme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
   <meta name="theme-color" content="#060A0F" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -16,7 +16,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-  <title>SISKOM Intelijen — Tactical Command Center</title>
+  <title>NEXUS Intelligence — Tactical Command Center</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -270,16 +270,12 @@
   <section id="auth-screen" class="h-full w-full flex items-center justify-center p-4 overflow-y-auto bg-obs-950">
     <div class="w-full max-w-md bg-obs-900 border border-obs-800 rounded-3xl p-6 shadow-2xl space-y-5">
       <div class="flex flex-col items-center text-center space-y-2">
-        <div class="w-14 h-14 rounded-2xl tactical-gradient flex items-center justify-center shadow-lg shadow-emerald-500/25">
-          <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <circle cx="12" cy="11" r="2.5" />
-          </svg>
-        </div>
+        <img src="logo.png" alt="Nexus Intelligence" class="w-28 h-28 rounded-3xl object-cover shadow-lg shadow-blue-500/30" />
         <div>
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-black uppercase tracking-widest text-emerald-300">TACTICAL COMMAND SUITE</span>
-          <h1 class="text-xl font-black tracking-wide text-white mt-1.5">SISKOM <span class="text-emerald-400">INTELIJEN</span></h1>
+          <h1 class="text-xl font-black tracking-wide text-white mt-1.5">NEXUS <span class="text-sky-400">INTELLIGENCE</span></h1>
           <p class="text-xs text-sky-300/80">Sistem Komunikasi &amp; Alert Terpadu Seluruh Anggota</p>
+          <p class="text-[10px] italic tracking-widest text-slate-400 mt-1">Silent in Action, Absolute in Loyalty</p>
         </div>
       </div>
 
@@ -299,7 +295,7 @@
         </div>
         <p id="login-error" class="hidden text-xs text-red-400 font-semibold bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></p>
         <button type="submit" class="w-full py-3 rounded-xl tactical-gradient text-sm font-extrabold text-white shadow-lg shadow-emerald-500/25 hover:opacity-95 active:scale-[0.99] transition">
-          MASUK KE MARKAS SISKOM
+          MASUK KE MARKAS NEXUS
         </button>
       </form>
 
@@ -339,11 +335,11 @@
         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
       <div>
-        <h2 class="text-base font-extrabold text-white">Sesi SISKOM Dikunci</h2>
-        <p class="text-xs text-slate-400 mt-1">Anda telah keluar dari ruang operasional SISKOM Intelijen.</p>
+        <h2 class="text-base font-extrabold text-white">Sesi NEXUS Dikunci</h2>
+        <p class="text-xs text-slate-400 mt-1">Anda telah keluar dari ruang operasional NEXUS Intelligence.</p>
       </div>
       <button type="button" onclick="reopenSession()" class="w-full py-2.5 rounded-xl tactical-gradient text-xs font-extrabold text-white shadow-lg">
-        MASUK KEMBALI KE SISKOM
+        MASUK KEMBALI KE NEXUS
       </button>
     </div>
   </section>
@@ -354,12 +350,7 @@
     <!-- NAVIGATION RAIL RAMPING (DESKTOP) -->
     <nav id="desktop-nav-rail" class="hidden md:flex flex-col items-center justify-between w-[76px] py-4 bg-obs-950 border-r border-obs-800 flex-shrink-0 z-20">
       <div class="flex flex-col items-center gap-3 w-full px-2">
-        <div class="w-10 h-10 rounded-2xl tactical-gradient flex items-center justify-center shadow-md mb-1" title="SISKOM Intelijen">
-          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <circle cx="12" cy="11" r="2.2" />
-          </svg>
-        </div>
+        <img src="logo.png" alt="Nexus" title="Nexus Intelligence" class="w-11 h-11 rounded-xl object-cover shadow-md mb-1" />
 
         <button id="dnav-home" type="button" onclick="setMainMenu('home')" class="w-full py-2 rounded-2xl flex flex-col items-center gap-1 text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -586,7 +577,7 @@
 
           <button type="button" onclick="openChat('g1', true)" class="w-full p-3 rounded-xl bg-gradient-to-r from-emerald-950/80 to-sky-950/80 hover:from-emerald-900/70 hover:to-sky-900/70 border border-emerald-500/30 flex items-center justify-between text-left transition">
             <div>
-              <p class="text-xs font-extrabold text-white">🛡️ MARKAS PUSAT SISKOM</p>
+              <p class="text-xs font-extrabold text-white">🛡️ MARKAS PUSAT NEXUS</p>
               <p class="text-[11px] text-emerald-300/80">Masuk ke ruang komunikasi utama</p>
             </div>
             <span class="text-xs font-bold text-sky-400">Buka →</span>
@@ -667,7 +658,7 @@
 
           <div class="p-3.5 rounded-2xl bg-obs-850 border border-obs-700 space-y-2">
             <p class="text-xs font-extrabold text-white">🧹 Pembersihan Riwayat Pesan Grup</p>
-            <p class="text-[10px] text-slate-400">Hapus seluruh riwayat pesan di grup utama Markas Pusat SISKOM.</p>
+            <p class="text-[10px] text-slate-400">Hapus seluruh riwayat pesan di grup utama Markas Pusat NEXUS.</p>
             <button type="button" onclick="ownerClearGroupMessages()" class="w-full py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-xs font-extrabold text-amber-300">
               Bersihkan Chat Markas Pusat
             </button>
@@ -686,7 +677,7 @@
         <!-- Sub-Konten D: Cadangan & Pemulihan Database -->
         <div id="opanel-backup" class="hidden space-y-3">
           <div class="p-3.5 rounded-2xl bg-obs-850 border border-obs-700 space-y-2.5">
-            <p class="text-xs font-extrabold text-emerald-400">💾 Ekspor Database SISKOM (JSON)</p>
+            <p class="text-xs font-extrabold text-emerald-400">💾 Ekspor Database NEXUS (JSON)</p>
             <p class="text-[10px] text-slate-400">Salin seluruh data anggota, grup, pesan &amp; pengaturan LED sebagai cadangan.</p>
             <button type="button" onclick="ownerExportBackup()" class="w-full py-2 rounded-xl tactical-gradient text-xs font-extrabold text-white">
               Buat &amp; Salin Cadangan JSON
@@ -746,7 +737,7 @@
             <div id="active-chat-avatar" onclick="openActiveChatProfile()" class="cursor-pointer w-10 h-10 rounded-full bg-emerald-600/30 border border-emerald-500/40 flex items-center justify-center text-base font-extrabold text-white overflow-hidden flex-shrink-0">🛡️</div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <h2 id="active-chat-title" class="text-sm font-extrabold text-white truncate group-hover:text-emerald-300 transition">MARKAS PUSAT SISKOM</h2>
+                <h2 id="active-chat-title" class="text-sm font-extrabold text-white truncate group-hover:text-emerald-300 transition">MARKAS PUSAT NEXUS</h2>
                 <span id="active-chat-badge" class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">GRUP</span>
               </div>
               <p id="active-chat-subtitle" class="text-[11px] text-sky-300/80 truncate">4 personel terhubung</p>
@@ -1005,7 +996,7 @@
         <p id="loc-coords-display" class="font-mono text-xs font-bold text-white">-4.0185° LS, 105.3512° BT</p>
         <p id="loc-status-note" class="text-[10px] text-slate-400">Sektor Lapangan / GPS Taktis</p>
       </div>
-      <input id="loc-label-input" type="text" value="Titik Kumpul Lapangan SISKOM" placeholder="Nama titik lokasi..." class="w-full px-3 py-2 rounded-xl bg-obs-950 border border-obs-800 text-xs text-white" />
+      <input id="loc-label-input" type="text" value="Titik Kumpul Lapangan NEXUS" placeholder="Nama titik lokasi..." class="w-full px-3 py-2 rounded-xl bg-obs-950 border border-obs-800 text-xs text-white" />
       <div class="flex gap-2">
         <button type="button" onclick="detectRealGps()" class="flex-1 py-2 rounded-xl bg-obs-800 text-xs font-bold text-sky-300">Perbarui GPS</button>
         <button type="button" onclick="sendLocationMessage()" class="flex-1 py-2 rounded-xl tactical-gradient text-xs font-extrabold text-white">Kirim Lokasi</button>
@@ -1084,7 +1075,7 @@
       <div>
         <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Tingkat Prioritas Sinyal</label>
         <select id="tc-priority-select" class="w-full px-3 py-2.5 rounded-xl bg-obs-950 border border-obs-800 text-xs font-bold text-sky-300 focus:outline-none focus:border-sky-500">
-          <option value="regular">🟢 PANGGILAN REGULER SISKOM</option>
+          <option value="regular">🟢 PANGGILAN REGULER NEXUS</option>
           <option value="gathering">🟡 SIAGA KUMPUL / APEL SEKARANG</option>
           <option value="emergency">🔴 DARURAT INTELIJEN (PRIORITAS TINGGI)</option>
         </select>
@@ -1141,8 +1132,8 @@
       {
         id: 'g1',
         isGroup: true,
-        name: 'MARKAS PUSAT SISKOM',
-        description: 'Saluran komando resmi seluruh anggota SISKOM Intelijen.',
+        name: 'MARKAS PUSAT NEXUS',
+        description: 'Saluran komando resmi seluruh anggota NEXUS Intelligence.',
         icon: '🛡️',
         photo: null,
         members: ['u1', 'u2', 'u3', 'u4']
@@ -1164,7 +1155,7 @@
         chatId: 'g1',
         senderId: 'u1',
         type: 'text',
-        text: 'Seluruh anggota SISKOM harap aktifkan Notifikasi HP dan pantau papan pengumuman LED di Beranda!',
+        text: 'Seluruh anggota NEXUS harap aktifkan Notifikasi HP dan pantau papan pengumuman LED di Beranda!',
         time: '08:00',
         reactions: { '🫡': ['u2', 'u3'], '🛡️': ['u4'] },
         replyTo: null,
@@ -1179,7 +1170,7 @@
         text: 'Siap laksanakan Ketua Kenzo! Sinyal notifikasi dan radar panggilan aktif penuh.',
         time: '08:02',
         reactions: { '👍': ['u1'] },
-        replyTo: { id: 'm1', senderName: 'Kenzo', text: 'Seluruh anggota SISKOM harap aktifkan Notifikasi HP...' },
+        replyTo: { id: 'm1', senderName: 'Kenzo', text: 'Seluruh anggota NEXUS harap aktifkan Notifikasi HP...' },
         edited: false,
         deletedBy: null
       }
@@ -1599,7 +1590,7 @@
           if (perm === 'granted') {
             playIntelSound('announce');
             triggerVibrationPattern([200, 100, 200]);
-            sendMobileSystemNotification('SISKOM Intelijen Aktif', 'Notifikasi & alarm siaga siap masuk ke HP Anda!', 'siskom-ready');
+            sendMobileSystemNotification('NEXUS Intelligence Aktif', 'Notifikasi & alarm siaga siap masuk ke HP Anda!', 'siskom-ready');
             showToast('Notifikasi Push HP AKTIF!');
           } else {
             showToast('Izin notifikasi HP ditolak browser.', true);
@@ -1727,7 +1718,7 @@
       appState.readMsgIds = [];
       persistState();
       renderQuickLoginList();
-      showToast('Database SISKOM dipulihkan ke pengaturan pabrik!');
+      showToast('Database NEXUS dipulihkan ke pengaturan pabrik!');
     }
 
     // ==================== 1. AUTENTIKASI & LOGIN ====================
@@ -1797,7 +1788,7 @@
       const found = appState.members.find(m => String(m.name || '').trim().toLowerCase() === nameVal);
       if (!found) {
         if (errEl) {
-          errEl.textContent = 'Nama personel tidak ditemukan di database SISKOM.';
+          errEl.textContent = 'Nama personel tidak ditemukan di database NEXUS.';
           errEl.classList.remove('hidden');
         }
         return;
@@ -2215,7 +2206,7 @@
       playIntelSound('announce');
       triggerVibrationPattern([200, 100, 250]);
       triggerScreenFlash();
-      sendMobileSystemNotification(`📢 PENGUMUMAN SISKOM (${user.name})`, appState.led.text, 'siskom-led');
+      sendMobileSystemNotification(`📢 PENGUMUMAN NEXUS (${user.name})`, appState.led.text, 'siskom-led');
 
       pushNotificationRecord({
         type: 'announce',
@@ -2354,7 +2345,7 @@
       wrap.innerHTML = `
         <div class="p-3 rounded-2xl bg-obs-850 border border-obs-800">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Struktur Jabatan &amp; Angkatan</h3>
-          <p class="text-[11px] text-slate-400 mt-0.5">Hierarki komando dan angkatan resmi SISKOM Intelijen.</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Hierarki komando dan angkatan resmi NEXUS Intelligence.</p>
         </div>
         <div class="space-y-2">
           ${sorted.map((m, idx) => `
@@ -2643,7 +2634,7 @@
       persistState();
       renderMessages();
       renderChatList();
-      showToast('Riwayat pesan Markas Pusat SISKOM dibersihkan.');
+      showToast('Riwayat pesan Markas Pusat NEXUS dibersihkan.');
     }
 
     function renderOwnerAuditLogs() {
@@ -3239,7 +3230,7 @@
       });
       ctx.fillStyle = '#E2E8F0';
       ctx.font = 'bold 14px Inter, sans-serif';
-      ctx.fillText(preset === 'radar' ? 'RADAR SEKTOR SISKOM' : 'PEMANTAUAN MALAM SISKOM', 18, 28);
+      ctx.fillText(preset === 'radar' ? 'RADAR SEKTOR NEXUS' : 'PEMANTAUAN MALAM NEXUS', 18, 28);
 
       const img = new Image();
       img.onload = () => {
@@ -3452,7 +3443,7 @@
     function sendLocationMessage() {
       const user = getActiveUser();
       if (!user) return;
-      const label = String(document.getElementById('loc-label-input')?.value || '').trim() || 'Titik Lokasi SISKOM';
+      const label = String(document.getElementById('loc-label-input')?.value || '').trim() || 'Titik Lokasi NEXUS';
       appState.messages.push({
         id: 'm_' + Date.now(),
         chatId: appState.activeChatId,
@@ -3650,7 +3641,7 @@
       if (!user || !isAdminOrOwner(user)) return;
       const name = String(document.getElementById('cg-name')?.value || '').trim();
       const icon = String(document.getElementById('cg-icon')?.value || '🛰️').trim() || '🛰️';
-      const desc = String(document.getElementById('cg-desc')?.value || '').trim() || 'Grup Taktis SISKOM';
+      const desc = String(document.getElementById('cg-desc')?.value || '').trim() || 'Grup Taktis NEXUS';
       if (!name) {
         showToast('Nama grup wajib diisi!', true);
         return;
@@ -3840,7 +3831,7 @@
 
       const others = appState.members.filter(m => m.id !== user.id);
       sel.innerHTML = `
-        <option value="ALL">📡 SEMUA ANGGOTA SISKOM (ALL HANDS)</option>
+        <option value="ALL">📡 SEMUA ANGGOTA NEXUS (ALL HANDS)</option>
         ${others.map(m => `<option value="${m.id}">👤 ${escapeHtml(m.name)} (${escapeHtml(m.jabatan)})</option>`).join('')}
       `;
       sel.value = presetTarget && (presetTarget === 'ALL' || others.some(o => o.id === presetTarget)) ? presetTarget : 'ALL';
@@ -3936,7 +3927,7 @@
         targetId: 'ALL',
         targetLabel: 'SEMUA ANGGOTA (ALL HANDS)',
         priority: 'gathering',
-        note: 'Uji Coba Sinyal Siaga SISKOM! Seluruh anggota harap konfirmasi.',
+        note: 'Uji Coba Sinyal Siaga NEXUS! Seluruh anggota harap konfirmasi.',
         time: getCurrentTimeStr()
       });
     }
@@ -3963,7 +3954,7 @@
           ? '🔴 DARURAT INTELIJEN'
           : callData.priority === 'gathering'
             ? '🟡 SIAGA KUMPUL / APEL'
-            : '🟢 PANGGILAN SIAGA SISKOM';
+            : '🟢 PANGGILAN SIAGA NEXUS';
       }
       if (av) {
         av.textContent = String(callData.callerName || 'S').charAt(0).toUpperCase();
@@ -3980,7 +3971,7 @@
       overlay.classList.remove('hidden');
       triggerScreenFlash();
       sendMobileSystemNotification(
-        `📡 PANGGILAN SIAGA DARI ${String(callData.callerName || 'SISKOM').toUpperCase()}`,
+        `📡 PANGGILAN SIAGA DARI ${String(callData.callerName || 'NEXUS').toUpperCase()}`,
         callData.note,
         'siskom-call-' + (callData.callId || 'live')
       );
@@ -4024,7 +4015,7 @@
 
       activeBannerAction = { actionMenu, chatId };
       if (iconEl) iconEl.textContent = type === 'call' ? '📡' : type === 'announce' ? '📢' : '💬';
-      if (tagEl) tagEl.textContent = tag || 'NOTIFIKASI SISKOM';
+      if (tagEl) tagEl.textContent = tag || 'NOTIFIKASI NEXUS';
       if (timeEl) timeEl.textContent = getCurrentTimeStr();
       if (titleEl) titleEl.textContent = title || 'Pemberitahuan';
       if (bodyEl) bodyEl.textContent = body || '';
@@ -4183,7 +4174,7 @@
         triggerVibrationPattern([220, 100, 260]);
         triggerScreenFlash();
         sendMobileSystemNotification(
-          `📢 PENGUMUMAN SISKOM (${ev.senderName})`,
+          `📢 PENGUMUMAN NEXUS (${ev.senderName})`,
           ev.text,
           'siskom-announce'
         );
@@ -4313,7 +4304,7 @@
         document.getElementById('locked-screen')?.classList.remove('hidden');
       } else {
         lastBackPressTime = now;
-        showToast('Tekan kembali sekali lagi untuk keluar dari SISKOM');
+        showToast('Tekan kembali sekali lagi untuk keluar dari NEXUS');
         pushHistoryGuard();
       }
     }
@@ -4371,7 +4362,7 @@
           enterApp();
         }
       } catch (err) {
-        showRecoveryBanner('Memuat mode cadangan SISKOM...');
+        showRecoveryBanner('Memuat mode cadangan NEXUS...');
       }
     });
   </script>
@@ -4380,12 +4371,12 @@
     // ==================== FIREBASE ====================
     // Isi dengan konfigurasi dari Firebase Console (Project settings > Your apps > Web app)
     const FIREBASE_CONFIG = window.FIREBASE_CONFIG || {
-      apiKey: 'AIzaSyCfPWBgGyae1yp-d94yL_jMuSav9GAvgyM',
-      authDomain: 'https://siskom-intelijen.firebaseapp.com',
-      projectId: 'siskom-intelijen',
-      storageBucket: 'https://siskom-intelijen.firebasestorage.app',
-      messagingSenderId: '365515555666',
-      appId: '1:365515555666:android:bae466ae9371f5f0fe708b'
+      apiKey: 'ISI_API_KEY',
+      authDomain: 'ISI_PROJECT.firebaseapp.com',
+      projectId: 'ISI_PROJECT_ID',
+      storageBucket: 'ISI_PROJECT.appspot.com',
+      messagingSenderId: 'ISI',
+      appId: 'ISI_APP_ID'
     };
     const FB_ENABLED = !String(FIREBASE_CONFIG.apiKey).startsWith('ISI');
     const DEVICE_ID = Math.random().toString(36).slice(2, 9);
@@ -4446,8 +4437,17 @@
       }
     }
 
+    function migrateBranding() {
+      let ch = false;
+      appState.chats.forEach(c => {
+        if (/SISKOM/.test(c.name || '')) { c.name = c.name.replace(/SISKOM/g, 'NEXUS'); ch = true; }
+        if (/SISKOM/.test(c.description || '')) { c.description = c.description.replace(/SISKOM Intelijen/g, 'NEXUS Intelligence').replace(/SISKOM/g, 'NEXUS'); ch = true; }
+      });
+      if (ch) persistState();
+    }
     function fbRerender() {
       try {
+        migrateBranding();
         syncLockdownUI(); renderLedBoard();
         if (getActiveUser()) {
           renderChatList(); renderMessages(); renderOrgStructure(); updateUnreadChatBadges();

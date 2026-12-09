@@ -6,7 +6,7 @@ try {
     firebase.initializeApp(self.FIREBASE_CONFIG);
     firebase.messaging().onBackgroundMessage(p => {
       const d = p.data || {};
-      return self.registration.showNotification(d.title || 'SISKOM', {
+      return self.registration.showNotification(d.title || 'NEXUS', {
         body: d.body || '', tag: d.tag || 'siskom', renotify: true,
         icon: 'icon-192.png', badge: 'icon-192.png', vibrate: [200, 100, 200],
         requireInteraction: d.kind === 'call', data: { chatId: d.chatId || '' }
