@@ -3552,6 +3552,7 @@
             <input id="mp-birth" type="date" value="${escapeHtml(m.birthdate || '')}" max="${new Date().toISOString().slice(0, 10)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-obs-950 border border-obs-800 text-xs text-white" />
             <button type="button" onclick="saveMyBirthdate()" class="px-4 py-2 rounded-xl tactical-gradient text-xs font-extrabold text-white">Simpan</button>
           </div>
+          <button type="button" onclick="openPushStatus()" class="w-full py-2 rounded-xl bg-obs-850 border border-obs-700 text-xs font-bold text-sky-300">🔔 Status Notifikasi</button>
         </div>` : `
         <div class="grid grid-cols-2 gap-2 pt-3 border-t border-obs-800">
           <button type="button" onclick="closeModal('modal-member-profile');startDirectChatWith('${m.id}')" class="py-2.5 rounded-xl tactical-gradient text-xs font-extrabold text-white">💬 Chat Pribadi</button>
@@ -4379,12 +4380,12 @@
     // ==================== FIREBASE ====================
     // Isi dengan konfigurasi dari Firebase Console (Project settings > Your apps > Web app)
     const FIREBASE_CONFIG = window.FIREBASE_CONFIG || {
-      apiKey: 'AIzaSyCfPWBgGyae1yp-d94yL_jMuSav9GAvgyM',
-      authDomain: 'https://siskom-intelijen.firebaseapp.com',
-      projectId: 'siskom-intelijen',
-      storageBucket: 'https://siskom-intelijen.firebasestorage.app',
-      messagingSenderId: '365515555666',
-      appId: '1:365515555666:android:bae466ae9371f5f0fe708b'
+      apiKey: 'ISI_API_KEY',
+      authDomain: 'ISI_PROJECT.firebaseapp.com',
+      projectId: 'ISI_PROJECT_ID',
+      storageBucket: 'ISI_PROJECT.appspot.com',
+      messagingSenderId: 'ISI',
+      appId: 'ISI_APP_ID'
     };
     const FB_ENABLED = !String(FIREBASE_CONFIG.apiKey).startsWith('ISI');
     const DEVICE_ID = Math.random().toString(36).slice(2, 9);
@@ -4506,18 +4507,49 @@
     }
 
     // ==================== PUSH (FCM) ====================
-    let pushUid = null;
+    let pushUid = null, pushError = '';
     async function registerPush() {
       try {
         const u = getActiveUser();
-        if (!FB_ENABLED || !fbDb || !u || pushUid === u.id || !window.VAPID_KEY || String(window.VAPID_KEY).startsWith('ISI')) return;
-        if (!('Notification' in window) || Notification.permission !== 'granted' || !firebase.messaging.isSupported()) return;
+        if (!FB_ENABLED || !fbDb || !u || pushUid === u.id) return;
+        if (!window.VAPID_KEY || String(window.VAPID_KEY).startsWith('ISI')) { pushError = 'Kunci VAPID belum diisi di firebase-config.js'; return; }
+        if (!('Notification' in window) || Notification.permission !== 'granted') { pushError = 'Izin notifikasi belum diberikan'; return; }
+        if (!firebase.messaging.isSupported()) { pushError = 'Browser ini tidak mendukung push'; return; }
         const reg = await navigator.serviceWorker.ready;
         const token = await firebase.messaging().getToken({ vapidKey: window.VAPID_KEY, serviceWorkerRegistration: reg });
-        if (!token) return;
+        if (!token) { pushError = 'Token push tidak diterbitkan'; return; }
         await fbDb.collection('tokens').doc(token.slice(-40)).set({ token, uid: u.id, ts: Date.now() });
-        pushUid = u.id;
-      } catch (e) { console.warn('Push belum aktif:', e.message); }
+        pushUid = u.id; pushError = '';
+      } catch (e) { pushError = (e.code || '') + ' ' + (e.message || ''); }
+    }
+    async function enablePushNow() {
+      try { if ('Notification' in window) await Notification.requestPermission(); } catch (e) {}
+      pushUid = null; await registerPush(); openPushStatus();
+    }
+    async function openPushStatus() {
+      const u = getActiveUser(); if (!u) return;
+      let server = 'tidak diketahui';
+      try {
+        if (fbDb) {
+          const d = await fbDb.doc('siskom/pushstatus').get();
+          server = d.exists ? 'aktif, terakhir bekerja ' + new Date(d.data().ts).toLocaleString('id-ID') : 'BELUM ADA — Cloud Function belum di-deploy';
+        }
+      } catch (e) { server = 'tidak bisa dibaca'; }
+      const perm = 'Notification' in window ? Notification.permission : 'tidak didukung';
+      const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+      const hasVapid = window.VAPID_KEY && !String(window.VAPID_KEY).startsWith('ISI');
+      const rows = [
+        [perm === 'granted', 'Izin notifikasi', perm === 'granted' ? 'diizinkan' : perm === 'denied' ? 'DITOLAK — buka Pengaturan situs di Chrome lalu izinkan' : 'belum diizinkan'],
+        [standalone, 'Terpasang sebagai aplikasi', standalone ? 'ya' : 'belum — Chrome menu > Instal aplikasi'],
+        [!!hasVapid, 'Kunci VAPID', hasVapid ? 'terisi' : 'belum diisi di firebase-config.js'],
+        [pushUid === u.id, 'Perangkat terdaftar ke server', pushUid === u.id ? 'ya' : (pushError.trim() || 'belum')],
+        [server.startsWith('aktif'), 'Server pengirim push', server]
+      ];
+      document.getElementById('mp-body').innerHTML = `
+        <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-white">🔔 Status Notifikasi</h3><button type="button" onclick="closeModal('modal-member-profile')" class="w-8 h-8 rounded-full hover:bg-obs-800 text-slate-400 text-lg">✕</button></div>
+        <div class="space-y-2">${rows.map(r => `<div class="p-2.5 rounded-xl bg-obs-850 border ${r[0] ? 'border-emerald-500/30' : 'border-amber-500/40'}"><p class="text-xs font-bold ${r[0] ? 'text-emerald-300' : 'text-amber-300'}">${r[0] ? '✓' : '✗'} ${r[1]}</p><p class="text-[11px] text-slate-300 mt-0.5 break-words">${escapeHtml(r[2])}</p></div>`).join('')}</div>
+        <button type="button" onclick="enablePushNow()" class="w-full py-2.5 rounded-xl tactical-gradient text-xs font-extrabold text-white">Aktifkan / Periksa Ulang</button>`;
+      openModal('modal-member-profile');
     }
     setInterval(registerPush, 15000);
     if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => {
